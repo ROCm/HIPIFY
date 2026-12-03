@@ -32,7 +32,7 @@ const std::map<llvm::StringRef, hipCounter> CUDA_RUNTIME_FUNCTION_MAP = [] {
   // no analogue
   m["cudaChooseDevice"]                                        = {"hipChooseDevice",                                        "", CONV_DEVICE, API_RUNTIME, SEC::DEVICE};
   // cuFlushGPUDirectRDMAWrites
-  m["cudaDeviceFlushGPUDirectRDMAWrites"]                      = {"hipDeviceFlushGPUDirectRDMAWrites",                      "", CONV_DEVICE, API_RUNTIME, SEC::DEVICE, HIP_UNSUPPORTED};
+  m["cudaDeviceFlushGPUDirectRDMAWrites"]                      = {"hipDeviceFlushGPUDirectRDMAWrites",                      "", CONV_DEVICE, API_RUNTIME, SEC::DEVICE, HIP_EXPERIMENTAL};
   // cuDeviceGetAttribute
   m["cudaDeviceGetAttribute"]                                  = {"hipDeviceGetAttribute",                                  "", CONV_DEVICE, API_RUNTIME, SEC::DEVICE};
   // cuDeviceGetByPCIBusId
@@ -945,7 +945,7 @@ const std::map<llvm::StringRef, hipCounter> CUDA_RUNTIME_FUNCTION_MAP = [] {
   // cuLibraryGetUnifiedFunction
   m["cudaLibraryGetUnifiedFunction"]                           = {"hipLibraryGetUnifiedFunction",                           "", CONV_LIBRARY, API_RUNTIME, SEC::LIBRARY, HIP_UNSUPPORTED};
   // Not equal to cuKernelSetAttribute due to incompatible signatures
-  m["cudaKernelSetAttributeForDevice"]                         = {"hipKernelSetAttribute",                                  "", CONV_LIBRARY, API_RUNTIME, SEC::LIBRARY, HIP_UNSUPPORTED};
+  m["cudaKernelSetAttributeForDevice"]                         = {"hipKernelSetAttributeForDevice",                         "", CONV_LIBRARY, API_RUNTIME, SEC::LIBRARY, HIP_EXPERIMENTAL};
   // cuLibraryGetKernelCount
   m["cudaLibraryGetKernelCount"]                               = {"hipLibraryGetKernelCount",                               "", CONV_LIBRARY, API_RUNTIME, SEC::LIBRARY};
   // cuLibraryEnumerateKernels
@@ -1654,6 +1654,8 @@ const std::map<llvm::StringRef, hipAPIversions> HIP_RUNTIME_FUNCTION_VER_MAP = [
   m["hipMemDiscardAndPrefetchBatchAsync"]                      = {HIP_7140, HIP_0,    HIP_0   };
   m["hipMemGetDefaultMemPool"]                                 = {HIP_10000, HIP_0,   HIP_0   };
   m["hipInitDevice"]                                           = {HIP_10010, HIP_0,   HIP_0   };
+  m["hipDeviceFlushGPUDirectRDMAWrites"]                       = {HIP_10020, HIP_0,   HIP_0,  HIP_LATEST};
+  m["hipKernelSetAttributeForDevice"]                          = {HIP_10020, HIP_0,   HIP_0,  HIP_LATEST};
 
   return m;
 }();

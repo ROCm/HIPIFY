@@ -15,7 +15,7 @@
 |**CUDA**|**A**|**D**|**C**|**R**|**HIP**|**A**|**D**|**C**|**R**|**U**|**E**|
 |:--|:-:|:-:|:-:|:-:|:--|:-:|:-:|:-:|:-:|:-:|:-:|
 |`cudaChooseDevice`| | | | |`hipChooseDevice`|1.6.0| | | | | |
-|`cudaDeviceFlushGPUDirectRDMAWrites`|11.3| | | | | | | | | | |
+|`cudaDeviceFlushGPUDirectRDMAWrites`|11.3| | | |`hipDeviceFlushGPUDirectRDMAWrites`|10.2.0| | | | |10.2.0|
 |`cudaDeviceGetAttribute`| | | | |`hipDeviceGetAttribute`|1.6.0| | | | | |
 |`cudaDeviceGetByPCIBusId`| | | | |`hipDeviceGetByPCIBusId`|1.6.0| | | | | |
 |`cudaDeviceGetCacheConfig`| | | | |`hipDeviceGetCacheConfig`|1.6.0| | | | | |
@@ -564,7 +564,7 @@
 
 |**CUDA**|**A**|**D**|**C**|**R**|**HIP**|**A**|**D**|**C**|**R**|**U**|**E**|
 |:--|:-:|:-:|:-:|:-:|:--|:-:|:-:|:-:|:-:|:-:|:-:|
-|`cudaKernelSetAttributeForDevice`|12.8| | | | | | | | | | |
+|`cudaKernelSetAttributeForDevice`|12.8| | | |`hipKernelSetAttributeForDevice`|10.2.0| | | | |10.2.0|
 |`cudaLibraryEnumerateKernels`|12.8| | | |`hipLibraryEnumerateKernels`|7.2.0| | | | | |
 |`cudaLibraryGetGlobal`|12.8| | | |`hipLibraryGetGlobal`|7.14.0| | | | | |
 |`cudaLibraryGetKernel`|12.8| | | |`hipLibraryGetKernel`|7.1.0| | | | | |

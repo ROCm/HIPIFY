@@ -1845,6 +1845,16 @@ int main() {
   // HIP: hipError_t hipGraphDebugDotPrint(hipGraph_t graph, const char* path, unsigned int flags);
   // CHECK: result = hipGraphDebugDotPrint(graph, name.c_str(), flags);
   result = cuGraphDebugDotPrint(graph, name.c_str(), flags);
+
+  // CHECK: hipFlushGPUDirectRDMAWritesTarget flushGPUDirectRDMAWritesTarget;
+  // CHECK-NEXT: hipFlushGPUDirectRDMAWritesScope flushGPUDirectRDMAWritesScope;
+  CUflushGPUDirectRDMAWritesTarget flushGPUDirectRDMAWritesTarget;
+  CUflushGPUDirectRDMAWritesScope flushGPUDirectRDMAWritesScope;
+
+  // CUDA: CUresult CUDAAPI cuFlushGPUDirectRDMAWrites(CUflushGPUDirectRDMAWritesTarget target, CUflushGPUDirectRDMAWritesScope scope);
+  // HIP: hipError_t hipDeviceFlushGPUDirectRDMAWrites(enum hipFlushGPUDirectRDMAWritesTarget target, enum hipFlushGPUDirectRDMAWritesScope scope);
+  // CHECK: result = hipDeviceFlushGPUDirectRDMAWrites(flushGPUDirectRDMAWritesTarget, flushGPUDirectRDMAWritesScope);
+  result = cuFlushGPUDirectRDMAWrites(flushGPUDirectRDMAWritesTarget, flushGPUDirectRDMAWritesScope);
 #endif
 
 #if CUDA_VERSION >= 11040
@@ -2069,6 +2079,11 @@ int main() {
   // CHECK: result = hipLibraryGetManaged(&deviceptr, &bytes, library, const_ch);
   result = cuLibraryGetManaged(&deviceptr, &bytes, library, const_ch);
 
+  // CUDA: CUresult CUDAAPI cuLibraryGetModule(CUmodule *pMod, CUlibrary library);
+  // HIP: hipError_t hipLibraryGetModule(hipModule_t* pMod, hipLibrary_t library);
+  // CHECK: result = hipLibraryGetModule(&module_, library);
+  result = cuLibraryGetModule(&module_, library);
+
   // CUDA: CUresult CUDAAPI cuKernelSetAttribute(CUfunction_attribute attrib, int val, CUkernel kernel, CUdevice dev);
   // HIP: hipError_t hipKernelSetAttribute(hipFunction_attribute attrib, int value, hipKernel_t kernel, hipDevice_t dev);
   // CHECK: result = hipKernelSetAttribute(function_attribute, val, kernel, device);
@@ -2125,6 +2140,11 @@ int main() {
   // HIP: hipError_t hipModuleGetFunctionCount(unsigned int* count, hipModule_t mod);
   // CHECK: result = hipModuleGetFunctionCount(&icount, module_);
   result = cuModuleGetFunctionCount(&icount, module_);
+
+  // CUDA: CUresult CUDAAPI cuModuleEnumerateFunctions(CUfunction *functions, unsigned int numFunctions, CUmodule mod);
+  // HIP: hipError_t hipModuleEnumerateFunctions(hipFunction_t* functions, unsigned int numFunctions, hipModule_t mod);
+  // CHECK: result = hipModuleEnumerateFunctions(&function, icount, module_);
+  result = cuModuleEnumerateFunctions(&function, icount, module_);
   
   // CUDA: CUresult CUDAAPI cuLibraryGetKernelCount(unsigned int *count, CUlibrary lib);
   // HIP: hipError_t hipLibraryGetKernelCount(unsigned int *count, hipLibrary_t library);

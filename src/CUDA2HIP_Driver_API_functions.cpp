@@ -76,7 +76,7 @@ const std::map<llvm::StringRef, hipCounter> CUDA_DRIVER_FUNCTION_MAP = [] {
   //
   m["cuDeviceGetExecAffinitySupport"]                                    = {"hipDeviceGetExecAffinitySupport",                             "", CONV_DEVICE, API_DRIVER, SEC::DEVICE, HIP_UNSUPPORTED};
   // cudaDeviceFlushGPUDirectRDMAWrites
-  m["cuFlushGPUDirectRDMAWrites"]                                        = {"hipDeviceFlushGPUDirectRDMAWrites",                           "", CONV_DEVICE, API_DRIVER, SEC::DEVICE, HIP_UNSUPPORTED};
+  m["cuFlushGPUDirectRDMAWrites"]                                        = {"hipDeviceFlushGPUDirectRDMAWrites",                           "", CONV_DEVICE, API_DRIVER, SEC::DEVICE, HIP_EXPERIMENTAL};
   // cudaDeviceGetHostAtomicCapabilities
   m["cuDeviceGetHostAtomicCapabilities"]                                 = {"hipDeviceGetHostAtomicCapabilities",                          "", CONV_DEVICE, API_DRIVER, SEC::DEVICE, HIP_UNSUPPORTED};
 
@@ -173,7 +173,7 @@ const std::map<llvm::StringRef, hipCounter> CUDA_DRIVER_FUNCTION_MAP = [] {
   m["cuModuleUnload"]                                                    = {"hipModuleUnload",                                             "", CONV_MODULE, API_DRIVER, SEC::MODULE};
   m["cuModuleGetLoadingMode"]                                            = {"hipModuleGetLoadingMode",                                     "", CONV_MODULE, API_DRIVER, SEC::MODULE, HIP_UNSUPPORTED};
   m["cuModuleGetFunctionCount"]                                          = {"hipModuleGetFunctionCount",                                   "", CONV_MODULE, API_DRIVER, SEC::MODULE};
-  m["cuModuleEnumerateFunctions"]                                        = {"hipModuleEnumerateFunctions",                                 "", CONV_MODULE, API_DRIVER, SEC::MODULE, HIP_UNSUPPORTED};
+  m["cuModuleEnumerateFunctions"]                                        = {"hipModuleEnumerateFunctions",                                 "", CONV_MODULE, API_DRIVER, SEC::MODULE, HIP_EXPERIMENTAL};
 
   // 11. Module Management [DEPRECATED]
   m["cuModuleGetSurfRef"]                                                = {"hipModuleGetSurfRef",                                         "", CONV_MODULE, API_DRIVER, SEC::MODULE_DEPRECATED, HIP_UNSUPPORTED | CUDA_DEPRECATED};
@@ -189,7 +189,7 @@ const std::map<llvm::StringRef, hipCounter> CUDA_DRIVER_FUNCTION_MAP = [] {
   // cudaLibraryGetKernel
   m["cuLibraryGetKernel"]                                                = {"hipLibraryGetKernel",                                         "", CONV_LIBRARY, API_DRIVER, SEC::LIBRARY};
   //
-  m["cuLibraryGetModule"]                                                = {"hipLibraryGetModule",                                         "", CONV_LIBRARY, API_DRIVER, SEC::LIBRARY, HIP_UNSUPPORTED};
+  m["cuLibraryGetModule"]                                                = {"hipLibraryGetModule",                                         "", CONV_LIBRARY, API_DRIVER, SEC::LIBRARY, HIP_EXPERIMENTAL};
   //
   m["cuKernelGetFunction"]                                               = {"hipKernelGetFunction",                                        "", CONV_LIBRARY, API_DRIVER, SEC::LIBRARY};
   // cudaLibraryGetGlobal
@@ -1971,6 +1971,8 @@ const std::map<llvm::StringRef, hipAPIversions> HIP_DRIVER_FUNCTION_VER_MAP = []
   m["hipDrvMemDiscardAndPrefetchBatchAsync"]                             = {HIP_7140, HIP_0,    HIP_0   };
   m["hipMemGetDefaultMemPool"]                                           = {HIP_10000, HIP_0,   HIP_0   };
   m["hipDeviceGetLuid"]                                                  = {HIP_10010, HIP_0,   HIP_0   };
+  m["hipModuleEnumerateFunctions"]                                       = {HIP_10020, HIP_0,   HIP_0,  HIP_LATEST};
+  m["hipLibraryGetModule"]                                               = {HIP_10020, HIP_0,   HIP_0,  HIP_LATEST};
 
   return m;
 }();
