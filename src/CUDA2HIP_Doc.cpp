@@ -20,8 +20,8 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 */
 
-#include <sstream>
 #include <vector>
+#include "llvm/Support/raw_ostream.h"
 #include "CUDA2HIP.h"
 #include "ArgParse.h"
 #include "LLVMCompat.h"
@@ -32,13 +32,8 @@ namespace doc {
   using std::map;
   using std::vector;
   using std::unique_ptr;
-  using std::ostream;
-  using std::ofstream;
-  using std::stringstream;
   using std::error_code;
   using std::make_pair;
-  using std::endl;
-  using std::ios_base;
   using namespace llvm;
 
   typedef map<unsigned int, StringRef> sectionMap;
@@ -51,6 +46,7 @@ namespace doc {
   typedef map<StringRef, cudaAPIUnsupportedVersions> cudaUnsupportedVersionMap;
 
   const string tab = "    ";
+  const char endl = '\n';
   const string endl_tab = "\n" + tab;
   const string endl_2 = "\n\n";
 
@@ -254,7 +250,7 @@ namespace doc {
       unsigned int format;
       map<docType, string> files;
       map<docType, string> tmpFiles;
-      map<docType, unique_ptr<ostream>> streams;
+      map<docType, unique_ptr<raw_fd_ostream>> streams;
 
       bool init(docType t) {
         string file = (dir.empty() ? getFileName(t) : dir + "/" + getFileName(t));
@@ -264,9 +260,14 @@ namespace doc {
           errs() << "\n" << sHipify << sError << EC.message() << ": " << tmpFile << "\n";
           return false;
         }
+        unique_ptr<raw_fd_ostream> stream(new raw_fd_ostream(tmpFile, EC, llcompat::OF_TextWithCRLF));
+        if (EC) {
+          errs() << "\n" << sHipify << sError << EC.message() << ": " << tmpFile << "\n";
+          return false;
+        }
         files.insert({ t, file });
         tmpFiles.insert({ t, tmpFile.str().str() });
-        streams.insert(make_pair(t, unique_ptr<ostream>(new ofstream(tmpFile.c_str(), ios_base::trunc))));
+        streams.insert(make_pair(t, std::move(stream)));
         return true;
       }
 
@@ -316,7 +317,8 @@ namespace doc {
               }
             }
             string sS = (doc == md) ? "|" : ",";
-            stringstream rows;
+            string RowsStr;
+            raw_string_ostream rows(RowsStr);
             for (auto &f : fMap) {
               string a, d, c, r, ha, hd, hc, hr, hu, he, ra, rd, rc, rr, re, cc;
               for (auto &v : vMap) {
@@ -439,7 +441,8 @@ namespace doc {
               }
             }
             sS = (doc == md) ? "**|**" : ",";
-            stringstream section, section_header;
+            string SectionStr, SectionHeaderStr;
+            raw_string_ostream section(SectionStr), section_header(SectionHeaderStr);
             section_header << (doc == md ? "## **" : "") << (format != compact ? s.first : compact_only_cur_sec_num) << ". " << string(s.second) << (doc == md ? "**" : "") << endl << endl;
             section << (doc == md ? "|**" : "") << sCUDA << sS << (format == full ? sA : "") << (format == full ? sS : "") <<
               sD << sS << (format == full ? sC : "") << (format == full ? sS : "") << (format == full ? sR : "") << (format == full ? sS : "") << getAPI() << sS << (format == full ? sA : "") << (format == full ? sS : "") <<
@@ -907,7 +910,7 @@ namespace doc {
 
   class HIPFILE: public DOC {
     public:
-      HIPFILE(const string &outDir): DOC(outDir) { hasROC = true; }
+      HIPFILE(const string &outDir): DOC(outDir) {}
       virtual ~HIPFILE() {}
     protected:
       const string sMetaKeywords = "hipFile, cuFile";
@@ -1092,8 +1095,8 @@ namespace doc {
       docs.addDoc(&rocsparse);
       docs.addDoc(&rocsolver);
     }
+    DNN dnn(sOut);
     if (HipDnnSupport) {
-      DNN dnn(sOut);
       docs.addDoc(&dnn);
     }
     FFT fft(sOut);
