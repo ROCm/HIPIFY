@@ -1766,7 +1766,7 @@
 |`cuDeviceSetMemPool`|11.2| | | |`hipDeviceSetMemPool`|5.2.0| | | | | |
 |`cuDeviceTotalMem`| | | | |`hipDeviceTotalMem`|1.6.0| | | | | |
 |`cuDeviceTotalMem_v2`| | | | |`hipDeviceTotalMem`|1.6.0| | | | | |
-|`cuFlushGPUDirectRDMAWrites`|11.3| | | | | | | | | | |
+|`cuFlushGPUDirectRDMAWrites`|11.3| | | |`hipDeviceFlushGPUDirectRDMAWrites`|10.2.0| | | | |10.2.0|
 
 ## **6. Device Management [DEPRECATED]**
 
@@ -1842,7 +1842,7 @@
 |`cuLinkCreate`| | | | |`hiprtcLinkCreate`|5.3.0| | | | | |
 |`cuLinkCreate_v2`| | | | |`hiprtcLinkCreate`|5.3.0| | | | | |
 |`cuLinkDestroy`| | | | |`hiprtcLinkDestroy`|5.3.0| | | | | |
-|`cuModuleEnumerateFunctions`|12.4| | | | | | | | | | |
+|`cuModuleEnumerateFunctions`|12.4| | | |`hipModuleEnumerateFunctions`|10.2.0| | | | |10.2.0|
 |`cuModuleGetFunction`| | | | |`hipModuleGetFunction`|1.6.0| | | | | |
 |`cuModuleGetFunctionCount`|12.4| | | |`hipModuleGetFunctionCount`|7.1.0| | | | | |
 |`cuModuleGetGlobal`| | | | |`hipModuleGetGlobal`|1.6.0| | | | | |
@@ -1878,7 +1878,7 @@
 |`cuLibraryGetKernel`|12.0| | | |`hipLibraryGetKernel`|7.1.0| | | | | |
 |`cuLibraryGetKernelCount`|12.4| | | |`hipLibraryGetKernelCount`|7.1.0| | | | | |
 |`cuLibraryGetManaged`|12.0| | | |`hipLibraryGetManaged`|7.14.0| | | | | |
-|`cuLibraryGetModule`|12.0| | | | | | | | | | |
+|`cuLibraryGetModule`|12.0| | | |`hipLibraryGetModule`|10.2.0| | | | |10.2.0|
 |`cuLibraryGetUnifiedFunction`|12.0| | | | | | | | | | |
 |`cuLibraryLoadData`|12.0| | | |`hipLibraryLoadData`|7.1.0| | | | | |
 |`cuLibraryLoadFromFile`|12.0| | | |`hipLibraryLoadFromFile`|7.1.0| | | | | |
