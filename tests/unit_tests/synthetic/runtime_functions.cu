@@ -1523,6 +1523,16 @@ int main() {
   // HIP: hipError_t hipGraphDebugDotPrint(hipGraph_t graph, const char* path, unsigned int flags);
   // CHECK: result = hipGraphDebugDotPrint(Graph_t, name.c_str(), flags);
   result = cudaGraphDebugDotPrint(Graph_t, name.c_str(), flags);
+
+  // CHECK: hipFlushGPUDirectRDMAWritesTarget flushGPUDirectRDMAWritesTarget;
+  // CHECK-NEXT: hipFlushGPUDirectRDMAWritesScope flushGPUDirectRDMAWritesScope;
+  cudaFlushGPUDirectRDMAWritesTarget flushGPUDirectRDMAWritesTarget;
+  cudaFlushGPUDirectRDMAWritesScope flushGPUDirectRDMAWritesScope;
+
+  // CUDA: extern __host__ cudaError_t CUDARTAPI cudaDeviceFlushGPUDirectRDMAWrites(enum cudaFlushGPUDirectRDMAWritesTarget target, enum cudaFlushGPUDirectRDMAWritesScope scope);
+  // HIP: hipError_t hipDeviceFlushGPUDirectRDMAWrites(enum hipFlushGPUDirectRDMAWritesTarget target, enum hipFlushGPUDirectRDMAWritesScope scope);
+  // CHECK: result = hipDeviceFlushGPUDirectRDMAWrites(flushGPUDirectRDMAWritesTarget, flushGPUDirectRDMAWritesScope);
+  result = cudaDeviceFlushGPUDirectRDMAWrites(flushGPUDirectRDMAWritesTarget, flushGPUDirectRDMAWritesScope);
 #endif
 
 #if CUDA_VERSION >= 11040
@@ -1743,6 +1753,14 @@ int main() {
   // HIP: hipError_t hipLibraryGetManaged(void** dptr, size_t* bytes, hipLibrary_t library, const char* name);
   // CHECK: result = hipLibraryGetManaged(&deviceptr, &bytes, library, const_ch);
   result = cudaLibraryGetManaged(&deviceptr, &bytes, library, const_ch);
+
+  // CHECK: hipKernel_t kernel;
+  cudaKernel_t kernel;
+
+  // CUDA: extern __host__ cudaError_t CUDARTAPI cudaKernelSetAttributeForDevice(cudaKernel_t kernel, enum cudaFuncAttribute attr, int value, int device);
+  // HIP: hipError_t hipKernelSetAttributeForDevice(hipKernel_t kernel, hipFuncAttribute attr, int value, int device);
+  // CHECK: result = hipKernelSetAttributeForDevice(kernel, FuncAttribute, intVal, device);
+  result = cudaKernelSetAttributeForDevice(kernel, FuncAttribute, intVal, device);
 #endif
 
 #if CUDA_VERSION >= 13000

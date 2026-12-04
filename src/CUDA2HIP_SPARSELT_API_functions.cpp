@@ -54,6 +54,9 @@ const std::map<llvm::StringRef, hipCounter> CUDA_SPARSELT_FUNCTION_MAP = [] {
   m["cusparseLtMatmulDescGetAttribute"]                               = {"hipsparseLtMatmulDescGetAttribute",                  "", CONV_LIB_FUNC, API_SPARSELT, 2};
   m["cusparseLtGetVersion"]                                           = {"hipsparseLtGetVersion",                              "", CONV_LIB_FUNC, API_SPARSELT, 2};
   m["cusparseLtGetProperty"]                                          = {"hipsparseLtGetProperty",                             "", CONV_LIB_FUNC, API_SPARSELT, 2};
+  m["cusparseLtGetErrorName"]                                         = {"hipsparseLtGetErrorName",                            "", CONV_LIB_FUNC, API_SPARSELT, 2, UNSUPPORTED};
+  m["cusparseLtGetErrorString"]                                       = {"hipsparseLtGetErrorString",                          "", CONV_LIB_FUNC, API_SPARSELT, 2, UNSUPPORTED};
+  m["cusparseLtMatmulAlgSelectionDestroy"]                            = {"hipsparseLtMatmulAlgSelectionDestroy",               "", CONV_LIB_FUNC, API_SPARSELT, 2};
 
   return m;
 }();
@@ -89,6 +92,9 @@ const std::map<llvm::StringRef, cudaAPIversions> CUDA_SPARSELT_FUNCTION_VER_MAP 
   m["cusparseLtMatmulDescGetAttribute"]                               = {CUSPARSELT_020, CUDA_0      , CUDA_0      };
   m["cusparseLtGetVersion"]                                           = {CUSPARSELT_040, CUDA_0      , CUDA_0      };
   m["cusparseLtGetProperty"]                                          = {CUSPARSELT_040, CUDA_0      , CUDA_0      };
+  m["cusparseLtGetErrorName"]                                         = {CUSPARSELT_070, CUDA_0      , CUDA_0      };
+  m["cusparseLtGetErrorString"]                                       = {CUSPARSELT_070, CUDA_0      , CUDA_0      };
+  m["cusparseLtMatmulAlgSelectionDestroy"]                            = {CUSPARSELT_080, CUDA_0      , CUDA_0      };
 
   return m;
 }();
@@ -124,6 +130,7 @@ const std::map<llvm::StringRef, hipAPIversions> HIP_SPARSELT_FUNCTION_VER_MAP = 
   m["hipsparseLtMatmulDescGetAttribute"]                              = {HIP_7100, HIP_0,    HIP_0   };
   m["hipsparseLtGetVersion"]                                          = {HIP_7100, HIP_0,    HIP_0   };
   m["hipsparseLtGetProperty"]                                         = {HIP_7100, HIP_0,    HIP_0   };
+  m["hipsparseLtMatmulAlgSelectionDestroy"]                           = {HIP_7140, HIP_0,    HIP_0   };
 
   return m;
 }();
