@@ -430,10 +430,12 @@ namespace perl {
     out << tab << "my $process_args = sub {" << endl;
     out << tab_2 << "my ($f, $args_str, $argIdx, $actionType, $cast) = @_;" << endl;
     out << tab_2 << "my $args_inner = substr($args_str, 1, -1);" << endl;
-    out << tab_2 << "my (@a, $d, $cur);" << endl;
+    out << tab_2 << "my (@a, $cur);" << endl;
+    out << tab_2 << "my ($d, $prev) = (0, '');" << endl;
     out << tab_2 << "foreach my $s (split //, $args_inner) {" << endl;
-    out << tab_3 << "if ($s =~ /[\\(\\[\\<\\{]/) { $d++ } elsif ($s =~ /[\\)\\]\\>\\}]/) { $d-- }" << endl;
+    out << tab_3 << "if ($s =~ /[\\(\\[\\<\\{]/) { $d++ } elsif ($s =~ /[\\)\\]\\>\\}]/ && !($s eq '>' && $prev eq '-') && $d > 0) { $d-- }" << endl;
     out << tab_3 << "if ($s eq ',' && $d == 0) { push @a, $cur; $cur = '' } else { $cur .= $s }" << endl;
+    out << tab_3 << "$prev = $s;" << endl;
     out << tab_2 << "} push @a, $cur;" << endl;
     out << tab_2 << "if (defined $a[$argIdx]) {" << endl;
     out << tab_3 << "my $v = $a[$argIdx]; $v =~ s/^\\s+|\\s+$//g;" << endl;

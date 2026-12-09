@@ -2015,10 +2015,12 @@ sub transformHostFunctions {
     my $process_args = sub {
         my ($f, $args_str, $argIdx, $actionType, $cast) = @_;
         my $args_inner = substr($args_str, 1, -1);
-        my (@a, $d, $cur);
+        my (@a, $cur);
+        my ($d, $prev) = (0, '');
         foreach my $s (split //, $args_inner) {
-            if ($s =~ /[\(\[\<\{]/) { $d++ } elsif ($s =~ /[\)\]\>\}]/) { $d-- }
+            if ($s =~ /[\(\[\<\{]/) { $d++ } elsif ($s =~ /[\)\]\>\}]/ && !($s eq '>' && $prev eq '-') && $d > 0) { $d-- }
             if ($s eq ',' && $d == 0) { push @a, $cur; $cur = '' } else { $cur .= $s }
+            $prev = $s;
         } push @a, $cur;
         if (defined $a[$argIdx]) {
             my $v = $a[$argIdx]; $v =~ s/^\s+|\s+$//g;
